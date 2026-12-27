@@ -78,7 +78,7 @@
   <article>
     <h2>Decompile/Recompile</h2>
     <p>This is the part that's mind boggling to me.  Claude works in a way that a human might, but impossibly faster.  It pokes and prods at bytes, guessing their purpose, runs tests to confirm it's assertions, and corrects anything it got wrong.</p>
-    <p>I just provided guidence and context.  These were things I'd expect to see and my own guesses of where they might be.</p>
+    <p>I just provided guidance and context.  These were things I'd expect to see and my own guesses of where they might be.</p>
     <p>To compile, Claude first needed to know which GCC compiler version was the correct one.  Claude knew which GCC compilers PSX games were typically compiled with (2.5.7 through 2.7.2). And to keep things small it use splat to convert machine code into an assembly version of a single test function.</p>
     <p>From there it would write it's own C version from the asm, compile that with the compiler it's currently evaluating, and compare the machine code output with the original.  If they'd match it test more functions in this way and build confidence.</p>
 
@@ -113,7 +113,7 @@ void func_80023D68(s32* dst, s32 count) {
     <p>With this method, Claude eventually settled on 2.7.2 as a compatible GCC compiler version.  Some final little tweaks got us a full pipeline to recompile the game:</p>
     <p>Use MASPSX to emulate aspsx assembler version 2.34</p>
     <p>Compiler flags <code>-O2</code> and <code>-fno-schedule-insns</code></p>
-    <p>Disclaimer:  From this point on we pretty much stopped recompiling any new functions.  This was mainly because my requests were more about creating a level editor to edit content changes. Claude was more confortable reading assembly and editing content byte data through patches.</p>
+    <p>Disclaimer:  From this point on we pretty much stopped recompiling any new functions.  This was mainly because my requests were more about creating a level editor to edit content changes. Claude was more comfortable reading assembly and editing content byte data through patches.</p>
     <p>If I were to do this again I would have made more of an attempt to change game logic so we do more C recompiling practice.  At this point I was quite divorced from what claude was doing and was focused on building a level editor.</p>
   </article>
 
@@ -125,8 +125,10 @@ void func_80023D68(s32* dst, s32 count) {
           </a>
           <figcaption>RE1 room editor</figcaption>
       </figure>
-    <p>A lot of time was spent on this part.  Iterating feature by feature to create an ugly but function webbased level editor.</p>
-  
+    <p>A lot of time was spent on this part.  Iterating feature by feature to create an ugly but functional web-based level editor.</p>
+      <p>More to come!</p>
+  </article>
+      
   <footer>
     <p>Resident Evil and all related characters, names, artwork and other material are trademarks
     and copyrights of Capcom Co., Ltd. PlayStation is a trademark of Sony Interactive Entertainment.
