@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RE1: South Philly — mod progress</title>
-<meta name="description" content="Progress videos of a Resident Evil (PS1) mod that swaps the game's backgrounds for night photos of a South Philly park.">
-<meta property="og:title" content="RE1: South Philly — mod progress">
-<meta property="og:description" content="Resident Evil (PS1), re-shot in a South Philly park.">
+<title>Resident Evil South Philly</title>
+<meta name="description" content="Claude Code decompile of the original Resident Evil.  Modded to add playable levels of the park down the street and to run on the original hardware.">
+<meta property="og:title" content="Resident Evil South Philly">
+<meta property="og:description" content="Claude Code decompile of the original Resident Evil.  Modded to add playable levels of the park down the street and to run on the original hardware.">
 <meta property="og:image" content="videos/re1-original-hardware-2026-12-11.jpg">
+<!-- Code colors: highlight.js. Write plain code in <pre><code class="language-c"> (or language-mipsasm); type < as &lt; and & as &amp; -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css" integrity="sha512-mtXspRdOWHCYp+f4c7CkWGYPPRAhq9X+xCvJMUBVAb6pqA4U8pxhT3RWT3LP3bKbiolYL2CkL1bSKZZO4eeTew==" crossorigin="anonymous">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/mipsasm.min.js" integrity="sha512-eDFYcNX4xELRnYpSQ/i8aJLYrzRR9Wgjjn/sL6z0CPaTsjKmgKa88MR6zN67xJuRNIK1Wr/WLX9am41yiWfw6A==" crossorigin="anonymous"></script>
+<script>addEventListener("DOMContentLoaded", () => window.hljs && hljs.highlightAll());</script>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; background: #0b0b0c; color: #ddd; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -19,35 +24,118 @@
   time { color: #888; font-size: 14px; }
   video { display: block; width: 100%; max-height: 80vh; object-fit: contain; margin: 12px 0 8px; background: #000; border-radius: 6px; }
   footer { color: #666; font-size: 13px; border-top: 1px solid #222; padding-top: 16px; }
+  footer p { margin: 0 0 8px; }
+
+  /* Code blocks: two editor-style panes, side by side (stacked on phones) */
+  .code { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; margin: 20px 0; }
+  .code > div { min-width: 0; display: flex; flex-direction: column; background: #1e1e1e; border: 1px solid #333; border-radius: 6px; overflow: hidden; }
+  .code h3 { margin: 0; padding: 8px 14px; background: #2a2a2b; border-bottom: 1px solid #333; font-size: 13px; font-weight: 400; color: #ccc; }
+  .code pre { margin: 0; color: #d4d4d4; font: 13px/1.6 Consolas, Menlo, "DejaVu Sans Mono", monospace; tab-size: 4; }
+  .code pre code { display: block; padding: 12px 14px; overflow-x: auto; background: none; font: inherit; }
+  .code figcaption { grid-column: 1 / -1; color: #999; font-size: 14px; }
+  /* Inline code: <code>like this</code> inside a paragraph */
+  p code { padding: 2px 6px; background: #1e1e1e; border: 1px solid #333; border-radius: 4px; color: #ce9178; font: 14px Consolas, Menlo, "DejaVu Sans Mono", monospace; white-space: nowrap; }
+  .shot { margin: 20px 0; }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid #333; border-radius: 6px; }
+  .shot figcaption { margin-top: 6px; color: #999; font-size: 14px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>RE1: South Philly</h1>
-  <p class="tag">A Resident Evil (PS1) mod that swaps the game's pre-rendered backgrounds for night photos of a South Philly park. Progress videos, newest first.</p>
+  <h1>Resident Evil South Philly</h1>
+  <p class="tag">Claude Code mod of the original Resident Evil (PS1).  The mod adds a new playable level of the park down the street from me, running on original hardware.</p>
 
   <!-- To add a video: copy one <article> block, put it at the top, and change the date, title, text and file names. -->
   <article>
-    <h2>On original hardware</h2>
-    <time datetime="2026-12-11">December 11, 2026</time>
     <video controls preload="metadata" playsinline poster="videos/re1-original-hardware-2026-12-11.jpg">
       <source src="videos/re1-original-hardware-2026-12-11.mp4" type="video/mp4">
       Your browser can't play this video. <a href="videos/re1-original-hardware-2026-12-11.mp4">Download it</a>.
     </video>
-    <p>The mod running on a real PlayStation and a CRT TV: a new key in the inventory, the gate between rooms, and zombies in the park.</p>
+    <p>First attempt running on my Playstation and CRT.  The level has two rooms with multiple camera transitions zombies to kill, items to collect, and a key to open a door.</p>
   </article>
 
   <article>
-    <h2>Walking the park</h2>
-    <time datetime="2026-12-07">December 7, 2026</time>
     <video controls preload="metadata" playsinline poster="videos/re1-progress-2026-12-07.jpg">
       <source src="videos/re1-progress-2026-12-07.mp4" type="video/mp4">
       Your browser can't play this video. <a href="videos/re1-progress-2026-12-07.mp4">Download it</a>.
     </video>
-    <p>Chris exploring the first rebuilt rooms: new photo backgrounds with masks so he walks behind trees and walls, and zombies placed in the park.</p>
+    <p>This is an earlier build running on the DuckStation emulator.  I'm controlling it with keyboard and mouse so I kind of suck at moving and shooting here.</p>
   </article>
 
-  <footer>Fan project, not affiliated with Capcom. No game files are hosted here.</footer>
+  <h1>Post Mortem (In Progress)</h1>
+  <article>
+    <p>The point of the project was to get comfortable with Claude code and AI assisted development by doing something that should be quite difficult not so difficult.  It's been a humbling experience to see these tools in action even if it wasn't all sunshine and rainbows.</p>
+    <p>If I have one take away that surprised me about using these tools it's that are very good at figuring out and teaching you how a project was originally designed.  I have a deeper knowledge of how the original Resident Evil PSX game was built without ever speaking to an original dev.</p>
+    <p>The project consisted of a few phases.  Setting up the environment, decompiling/recompiling with the original C lib SDK, building a level editor, and building the level.</p>
+  </article>
+  
+  <article>
+    <h2>Setting up the environment</h2>
+    <p>This definitely was a, "I don't really know where to begin" situation.  A lot of the things claude suggested I mostly went with.  There would have been a lot of pain points learning how to decompile an old PS1 game, but claude was able to search the internet to find good linux-based decompile tools (splat, maspsx, asm-differ, mkpsxiso) to do the job.  It set up WSL to run Ubuntu Linux in windows and run everything out of it's own container.</p> 
+    <p>It also helped me set up the project in Rider so I could have an IDE to look at things.  But, I never even used it other than to run "ninja disc" to create test ISOs.  I couldn't tell you all the details or what everything does, and probably only took an hour or so to get up and running.</p>
+  </article>
+  
+  <article>
+    <h2>Decompile/Recompile</h2>
+    <p>This is the part that's mind boggling to me.  Claude works in a way that a human might, but impossibly faster.  It pokes and prods at bytes, guessing their purpose, runs tests to confirm it's assertions, and corrects anything it got wrong.</p>
+    <p>I just provided guidence and context.  These were things I'd expect to see and my own guesses of where they might be.</p>
+    <p>To compile, Claude first needed to know which GCC compiler version was the correct one.  Claude knew which GCC compilers PSX games were typically compiled with (2.5.7 through 2.7.2). And to keep things small it use splat to convert machine code into an assembly version of a single test function.</p>
+    <p>From there it would write it's own C version from the asm, compile that with the compiler it's currently evaluating, and compare the machine code output with the original.  If they'd match it test more functions in this way and build confidence.</p>
+
+    <figure class="code">
+      <div>
+        <h3>C version</h3>
+        <pre><code class="language-c">/* Zero `count` 32-bit words
+   starting at `dst`. */
+void func_80023D68(s32* dst, s32 count) {
+    while (count != 0) {
+        *dst++ = 0;
+        count--;
+    }
+}</code></pre>
+      </div>
+      <div>
+        <h3>Original machine code, shown as assembly</h3>
+        <pre><code class="language-mipsasm">    beqz   $a1, .end      # count is 0? skip
+     nop
+.loop:
+    sw     $zero, 0($a0)  # *dst = 0
+    addiu  $a1, $a1, -1   # count--
+    bnez   $a1, .loop     # repeat until 0
+     addiu $a0, $a0, 4    # dst++
+.end:
+    jr     $ra            # return
+     nop</code></pre>
+      </div>
+      <figcaption>A small function that clears a block of memory. Compiling the C with GCC 2.7.2 produces the same 32 bytes as the original game.</figcaption>
+    </figure>
+    
+    <p>With this method, Claude eventually settled on 2.7.2 as a compatible GCC compiler version.  Some final little tweaks got us a full pipeline to recompile the game:</p>
+    <p>Use MASPSX to emulate aspsx assembler version 2.34</p>
+    <p>Compiler flags <code>-O2</code> and <code>-fno-schedule-insns</code></p>
+    <p>Disclaimer:  From this point on we pretty much stopped recompiling any new functions.  This was mainly because my requests were more about creating a level editor to edit content changes. Claude was more confortable reading assembly and editing content byte data through patches.</p>
+    <p>If I were to do this again I would have made more of an attempt to change game logic so we do more C recompiling practice.  At this point I was quite divorced from what claude was doing and was focused on building a level editor.</p>
+  </article>
+
+  <article>
+    <h2>Building the level editor</h2>
+      <figure class="shot">
+          <a href="images/level-editor.png">
+              <img src="images/level-editor.png" alt="Room editor showing the top-down map with walls and cameras" loading="lazy">
+          </a>
+          <figcaption>RE1 room editor</figcaption>
+      </figure>
+    <p>A lot of time was spent on this part.  Iterating feature by feature to create an ugly but function webbased level editor.</p>
+  
+  <footer>
+    <p>Resident Evil and all related characters, names, artwork and other material are trademarks
+    and copyrights of Capcom Co., Ltd. PlayStation is a trademark of Sony Interactive Entertainment.
+    This is an unofficial fan project made for personal learning. It is not affiliated with,
+    endorsed by or sponsored by Capcom or Sony.</p>
+    <p>Nothing here is for sale, and no game files or disc images are hosted or distributed on this site.
+      One very short code excerpt is shown for educational commentary.
+      The park photos and the tools shown are my own work.</p>
+  </footer>
 </main>
 </body>
 </html>
