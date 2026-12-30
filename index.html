@@ -51,7 +51,7 @@
       <source src="videos/re1-original-hardware-2026-12-11.mp4" type="video/mp4">
       Your browser can't play this video. <a href="videos/re1-original-hardware-2026-12-11.mp4">Download it</a>.
     </video>
-    <p>First attempt running on my Playstation and CRT.  The level has two rooms with multiple camera transitions zombies to kill, items to collect, and a key to open a door.</p>
+    <p>First attempt running on my PlayStation and CRT.  The level has two rooms with multiple camera transitions zombies to kill, items to collect, and a key to open a door.</p>
   </article>
 
   <article>
@@ -62,25 +62,24 @@
     <p>This is an earlier build running on the DuckStation emulator.  I'm controlling it with keyboard and mouse so I kind of suck at moving and shooting here.</p>
   </article>
 
-  <h1>Post Mortem (In Progress)</h1>
+  <h1>Post Mortem</h1>
   <article>
-    <p>The point of the project was to get comfortable with Claude code and AI assisted development by doing something that should be quite difficult not so difficult.  It's been a humbling experience to see these tools in action even if it wasn't all sunshine and rainbows.</p>
-    <p>If I have one take away that surprised me about using these tools it's that are very good at figuring out and teaching you how a project was originally designed.  I have a deeper knowledge of how the original Resident Evil PSX game was built without ever speaking to an original dev.</p>
+    <p>The point of the project was to get comfortable with Claude code and AI assisted development by doing something that should be quite difficult in a fast and trivial way.  It's been a humbling experience to see these tools in action, even if it wasn't all smooth sailing.</p>
     <p>The project consisted of a few phases.  Setting up the environment, decompiling/recompiling with the original C lib SDK, building a level editor, and building the level.</p>
   </article>
   
   <article>
     <h2>Setting up the environment</h2>
-    <p>This definitely was a, "I don't really know where to begin" situation.  A lot of the things claude suggested I mostly went with.  There would have been a lot of pain points learning how to decompile an old PS1 game, but claude was able to search the internet to find good linux-based decompile tools (splat, maspsx, asm-differ, mkpsxiso) to do the job.  It set up WSL to run Ubuntu Linux in windows and run everything out of it's own container.</p> 
+    <p>This definitely was a, "I don't really know where to begin" situation.  A lot of the things claude suggested I mostly went with.  There would have been a lot of pain points learning how to decompile an old PS1 game, but claude was able to search the internet to find good linux-based decompile tools (splat, maspsx, asm-differ, mkpsxiso) to do the job.  It set up WSL to run Ubuntu Linux in Windows and run everything out of its own container.</p> 
     <p>It also helped me set up the project in Rider so I could have an IDE to look at things.  But, I never even used it other than to run "ninja disc" to create test ISOs.  I couldn't tell you all the details or what everything does, and probably only took an hour or so to get up and running.</p>
   </article>
   
   <article>
     <h2>Decompile/Recompile</h2>
-    <p>This is the part that's mind boggling to me.  Claude works in a way that a human might, but impossibly faster.  It pokes and prods at bytes, guessing their purpose, runs tests to confirm it's assertions, and corrects anything it got wrong.</p>
+    <p>This is the part that's mind boggling to me.  Claude works in a way that a human might, but impossibly faster.  It pokes and prods at bytes, guessing their purpose, runs tests to confirm its assertions, and corrects anything it got wrong.</p>
     <p>I just provided guidance and context.  These were things I'd expect to see and my own guesses of where they might be.</p>
     <p>To compile, Claude first needed to know which GCC compiler version was the correct one.  Claude knew which GCC compilers PSX games were typically compiled with (2.5.7 through 2.7.2). And to keep things small it use splat to convert machine code into an assembly version of a single test function.</p>
-    <p>From there it would write it's own C version from the asm, compile that with the compiler it's currently evaluating, and compare the machine code output with the original.  If they'd match it test more functions in this way and build confidence.</p>
+    <p>From there it would write its own C version from the asm, compile that with the compiler it's currently evaluating, and compare the machine code output with the original.  If they'd match it test more functions in this way and build confidence.</p>
 
     <figure class="code">
       <div>
@@ -126,8 +125,73 @@ void func_80023D68(s32* dst, s32 count) {
           <figcaption>RE1 room editor</figcaption>
       </figure>
     <p>A lot of time was spent on this part.  Iterating feature by feature to create an ugly but functional web-based level editor.</p>
-      <p>More to come!</p>
+      <p>The tool evolved into several windows:</p>
+      <ul>
+          <li><strong>Room selector:</strong> A list of every room in the game.</li>
+          <li><strong>Room details:</strong> Enable, disable or add objects, and edit their details.</li>
+          <li><strong>2D map:</strong> Shows the room's objects, which can be filtered by type. These include collisions, enemies, pickups, cameras and camera trigger zones.</li>
+          <li><strong>Camera view:</strong> The final in-game camera angle, with zombies and a horizon line for getting the angle just right.</li>
+          <li><strong>3D view:</strong> Shows the camera's frustum and zoom.</li>
+      </ul>
+      <p>It's impressive how fast an agent can get a working editor up and running, but you'll find some things fail in unexpected ways.  Buttons might be unresponsive, inputs could accept bad data, or saving may fail silently.  It takes some time using the tool and working out all the bugs to get things production ready, because it's still a machine and it doesn't exactly think like a human designer would.</p>
+      <p>Each feature added revealed more about how the original game worked.  For instance, the original game has a way to mark regions of the prerendered images as occluder shapes with a stored depth value (I believe there is no concept of a depth buffer on PSX).  This is used as a draw ordering so players and zombies can be in front of and behind certain objects</p>
+      <p>Claude was able to find mask textures in the content data that matched a room scene, along with an algorithm that read these occluding shape and depth values.  From there it was able to build a similar system where I provide a png with transparency and it could build the masking texture and shapes from it.  A masking line could be added in the map to assign the depths to the occluders.</p>
+      <figure class="shot">
+          <a href="images/level-editor-mask.png">
+              <img src="images/level-editor-mask.png" alt="Mask line to calculate occluder depths" loading="lazy">
+          </a>
+          <figcaption>Mask line to calculate occluder depths</figcaption>
+      </figure>
+      <figure class="shot">
+          <a href="images/level-editor-mask-data.png">
+              <img src="images/level-editor-mask-data.png" alt="Mask I cut out in MS Paint" loading="lazy">
+          </a>
+          <figcaption>Mask I cut out in MS Paint</figcaption>
+      </figure>
+      <figure class="shot">
+          <a href="images/level-editor-mask-in-game.png">
+              <img src="images/level-editor-mask-in-game.png" alt="Final result: Chris hides behind the bush" loading="lazy">
+          </a>
+          <figcaption>Final result: Chris hides behind the bush</figcaption>
+      </figure>
   </article>
+
+    <article>
+        <h2>Building the level</h2>
+        <p>My goal with creating a custom level was to include several original game features while keeping things simple:</p>
+        <ul>
+        <li><strong>Add/place enemies</strong></li>
+        <li><strong>Multiple rooms and cameras</strong></li>
+        <li><strong>Item pickups</strong></li>
+        <li><strong>A door, unlocked with a key</strong></li>
+        </ul>
+        <p>The most time consuming feature, and where I learned the most, was implementing the cameras.</p>
+        <p>From what I can determine the original game created 3D models of all the rooms in the game in offline rendering software and then took prerendered images of each camera position.  In this setup, all information about the cameras could be obtained from the original offline 3D scenes.</p>
+        <p>I didn't do any measurements 😅.  I went to the park at night and took pictures at angles I liked.  That meant that getting the camera settings and zoom just right was very difficult with my initial tools.</p>
+        <p>When I ran into these issues I asked claude what I could do and it was able to figure out a good zoom setting based on what it thought my height was and what phone I was taking the photos with.  Insane stuff...</p>
+        <p>One other thing that was a struggle for claude code was my attempt at adding barrels to one of the levels.  I don't think this was a good tool for this and had I pursued it further I'd have to find something more suitable for image generation.</p>
+        <p>I used a lot of tokens trying to get the barrels to fit in the game between the park edge and in front of the cars.  Also it would tend to orient the barrels in very orderly way.  It took more prompting to get them to be placed more organically.</p>
+        <figure class="shot">
+            <a href="images/level-editor-barrels.jpg">
+                <img src="images/level-editor-barrels.jpg" alt="Claude makes some barrels" loading="lazy">
+            </a>
+            <figcaption>Claude makes some barrels</figcaption>
+        </figure>
+    </article>
+
+    <article>
+        <h2>Final Thoughts</h2>
+        <p>This turned out to be a really cool project to get more familiar with agentic coding, but I do feel I've missed the mark a bit.  Originally I wanted to recompile in C, which we did a little bit of, but then it became a game mod, creating tools to edit content data.</p>
+        <p>I still have an unanswered question of how maintainable code output is from claude on a game project.  I believe for the next project I won't start from a decompile and make sure I'm creating a true C engine that can be edited and examined.</p>
+        <p>One takeaway that surprised me: these tools are very good at figuring out and teaching you how a project was originally designed.  I have a deeper knowledge of how the original Resident Evil PSX game was built without ever speaking to an original dev.</p>
+        <p>That's about it for this one.  When the weather isn't so cold I'll get some video of the game playing in the actual park.  The neighbors are going to get a kick out of it for sure.</p>
+        <figure class="shot">
+            <a href="images/zombie-dude.png">
+                <img src="images/zombie-dude.png" alt="argh argh" loading="lazy">
+            </a>
+            <figcaption>argh argh</figcaption>
+        </figure>
+    </article>
       
   <footer>
     <p>Resident Evil and all related characters, names, artwork and other material are trademarks
